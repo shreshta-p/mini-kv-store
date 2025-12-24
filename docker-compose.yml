@@ -1,0 +1,49 @@
+services:
+  node1:
+    build: .
+    container_name: kvstore-node1
+    ports:
+      - "5001:5001"
+    environment:
+      - PORT=5001
+      - DATA_PATH=/data/data.db
+      - PEERS=node2:5002,node3:5003
+    volumes:
+      - node1-data:/data
+    networks:
+      - kvstore-net
+
+  node2:
+    build: .
+    container_name: kvstore-node2
+    ports:
+      - "5002:5002"
+    environment:
+      - PORT=5002
+      - DATA_PATH=/data/data.db
+    volumes:
+      - node2-data:/data
+    networks:
+      - kvstore-net
+
+  node3:
+    build: .
+    container_name: kvstore-node3
+    ports:
+      - "5003:5003"
+    environment:
+      - PORT=5003
+      - DATA_PATH=/data/data.db
+    volumes:
+      - node3-data:/data
+    networks:
+      - kvstore-net
+
+volumes:
+  node1-data:
+  node2-data:
+  node3-data:
+
+networks:
+  kvstore-net:
+    driver: bridge
